@@ -40,7 +40,7 @@ function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/product/${product.id}`}
-      className="card-elevate group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white text-right shadow-[0_2px_10px_-4px_rgba(11,31,22,0.12)]"
+      className="card-elevate group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white text-right shadow-[0_2px_10px_-4px_rgba(42,13,3,0.12)]"
     >
       <div className="h-1 w-full bg-gradient-to-l from-brand-gold-400 via-brand-gold-500 to-brand-gold-600" />
       <div

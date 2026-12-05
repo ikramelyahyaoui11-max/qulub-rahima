@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f4;
-  --foreground: #16241c;
+  --background: #faf7f2;
+  --foreground: #2a140a;
 
-  --brand-green-950: #0b1f16;
-  --brand-green-900: #12301f;
-  --brand-green-800: #1a4128;
-  --brand-green-700: #235536;
-  --brand-green-600: #2f6d46;
-  --brand-gold-600: #a97b2e;
-  --brand-gold-500: #c2953f;
-  --brand-gold-400: #d6ac5c;
-  --brand-cream-100: #faf8f4;
-  --brand-cream-200: #efe7d6;
+  /* Palette taken from the logo. The "green" token names are historical:
+     they now hold the logo's deep brown shades. */
+  --brand-green-950: #2a0d03;
+  --brand-green-900: #451604;
+  --brand-green-800: #561c06;
+  --brand-green-700: #6e2a10;
+  --brand-green-600: #8a3f1c;
+  --brand-gold-600: #a86b22;
+  --brand-gold-500: #b97a2c;
+  --brand-gold-400: #d2a464;
+  --brand-cream-100: #faf7f2;
+  --brand-cream-200: #f0e5d6;
 }
 
 @theme inline {
@@ -59,13 +61,13 @@ body {
   background: var(--brand-gold-600);
   color: white;
   font-weight: 700;
-  box-shadow: 0 1px 2px rgba(11, 31, 22, 0.08), 0 12px 22px -12px rgba(11, 31, 22, 0.45);
+  box-shadow: 0 1px 2px rgba(42, 13, 3, 0.08), 0 12px 22px -12px rgba(42, 13, 3, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 .btn-primary:hover {
   transform: translateY(-2px);
   filter: brightness(0.94);
-  box-shadow: 0 1px 2px rgba(11, 31, 22, 0.08), 0 16px 28px -12px rgba(11, 31, 22, 0.5);
+  box-shadow: 0 1px 2px rgba(42, 13, 3, 0.08), 0 16px 28px -12px rgba(42, 13, 3, 0.5);
 }
 .btn-primary:active {
   transform: translateY(0);
@@ -96,13 +98,13 @@ body {
 }
 .card-elevate:hover {
   transform: translateY(-3px);
-  border-color: rgba(11, 31, 22, 0.12);
-  box-shadow: 0 18px 34px -18px rgba(11, 31, 22, 0.32);
+  border-color: rgba(42, 13, 3, 0.12);
+  box-shadow: 0 18px 34px -18px rgba(42, 13, 3, 0.32);
 }
 
 /* Soft brand shadow */
 .shadow-brand {
-  box-shadow: 0 20px 45px -20px rgba(11, 31, 22, 0.45);
+  box-shadow: 0 20px 45px -20px rgba(42, 13, 3, 0.45);
 }
 
 /* Subtle geometric motif (nods to Arabic/African textile patterns) */
@@ -113,7 +115,7 @@ body {
 }
 .pattern-motif-dark {
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(194, 149, 63, 0.3) 1px, transparent 0);
+    radial-gradient(circle at 1px 1px, rgba(185, 122, 44, 0.3) 1px, transparent 0);
   background-size: 22px 22px;
 }
 

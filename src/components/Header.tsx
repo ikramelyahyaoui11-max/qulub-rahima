@@ -48,7 +48,7 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-50 border-b bg-brand-cream-100/95 backdrop-blur transition-shadow ${
-        scrolled ? "border-black/10 shadow-[0_4px_20px_-8px_rgba(11,31,22,0.15)]" : "border-black/5"
+        scrolled ? "border-black/10 shadow-[0_4px_20px_-8px_rgba(42,13,3,0.15)]" : "border-black/5"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
