@@ -20,7 +20,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const { addItem, closeCart } = useCart();
   const { currency } = useCurrency();
   const router = useRouter();
-  const [addon, setAddon] = useState(ADDON_OPTIONS[0]);
+  const addon = ADDON_OPTIONS[0];
   const [intention, setIntention] = useState(product.defaultIntention);
   const [dedicationName, setDedicationName] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -80,20 +80,6 @@ export default function ProductDetail({ product }: { product: Product }) {
           </p>
 
           <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-black/5 bg-white p-5">
-            <label className="flex flex-col gap-1.5 text-sm">
-              <span className="font-bold text-brand-green-900">إضافات على الطلب</span>
-              <select
-                value={addon}
-                onChange={(e) => setAddon(e.target.value)}
-                className="rounded-lg border border-black/10 bg-brand-cream-100 px-3 py-2 text-brand-green-900 outline-none transition-colors focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20"
-              >
-                {ADDON_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            </label>
 
             <label className="flex flex-col gap-1.5 text-sm">
               <span className="font-bold text-brand-green-900">النية</span>

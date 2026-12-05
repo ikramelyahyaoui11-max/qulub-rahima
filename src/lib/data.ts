@@ -2,8 +2,8 @@ export const BRAND = {
   name: "القلوب الرحيمة",
   fullName: "مؤسسة القلوب الرحيمة لتنفيذ المشروعات بأفريقيا",
   tagline: "مؤسسة القلوب الرحيمة لتنفيذ المشروعات بأفريقيا",
-  phone: "201091344637",
-  whatsapp: "201091344637",
+  phone: "201050747660",
+  whatsapp: "201050747660",
   facebook: "https://www.facebook.com/share/1NJm2cWMJp/",
   instagram: "https://www.instagram.com/alkoloubalrahima",
 };

@@ -20,7 +20,7 @@ function itemLine(
   format: (amountEGP: number) => { amount: string; symbol: string }
 ) {
   const details: string[] = [];
-  if (item.addon) details.push(`الإضافات: ${item.addon}`);
+  if (item.addon && item.addon !== ADDON_OPTIONS[0]) details.push(`الإضافات: ${item.addon}`);
   if (item.intention) details.push(`النية: ${item.intention}`);
   if (item.dedicationName) details.push(`الاسم عند التوثيق: ${item.dedicationName}`);
   const detailStr = details.length ? ` (${details.join(" - ")})` : "";
@@ -261,20 +261,6 @@ export default function BookingForm() {
                 </p>
                 {item.kind === "product" && (
                   <>
-                    <label className="flex items-center gap-2 text-xs">
-                      <span className="font-bold text-brand-green-900">إضافات على الطلب</span>
-                      <select
-                        value={item.addon}
-                        onChange={(e) => updateItem(item.id, { addon: e.target.value })}
-                        className="flex-1 rounded-lg border border-black/10 bg-white px-3 py-1.5 text-brand-green-900 outline-none transition-colors focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20"
-                      >
-                        {ADDON_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
                     <label className="flex items-center gap-2 text-xs">
                       <span className="font-bold text-brand-green-900">النية</span>
                       <select
