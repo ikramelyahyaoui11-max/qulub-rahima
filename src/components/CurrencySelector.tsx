@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
-import { CURRENCIES, useCurrency } from "@/lib/currency";
+import { SELECTABLE_CURRENCIES, useCurrency } from "@/lib/currency";
 
 export default function CurrencySelector({ className = "" }: { className?: string }) {
   const { currency, setCurrencyCode } = useCurrency();
@@ -31,7 +31,7 @@ export default function CurrencySelector({ className = "" }: { className?: strin
 
       {open && (
         <div className="absolute left-0 top-full z-30 mt-2 w-44 overflow-hidden rounded-xl bg-brand-green-900 py-1 text-right shadow-xl">
-          {CURRENCIES.map((c) => (
+          {SELECTABLE_CURRENCIES.map((c) => (
             <button
               key={c.code}
               type="button"

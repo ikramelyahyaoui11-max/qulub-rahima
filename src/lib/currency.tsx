@@ -26,6 +26,12 @@ export const CURRENCIES: Currency[] = [
   { code: "EUR", label: "يورو", symbol: "€", egpPerUnit: 53 },
 ];
 
+/** Currencies visitors can pick. Prices are still stored in EGP and converted. */
+export const SELECTABLE_CURRENCIES: Currency[] = CURRENCIES.filter(
+  (c) => c.code === "SAR" || c.code === "EUR",
+);
+const DEFAULT_CODE: CurrencyCode = "SAR";
+
 type CurrencyContextValue = {
   currency: Currency;
   setCurrencyCode: (code: CurrencyCode) => void;
@@ -37,7 +43,7 @@ const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 const STORAGE_KEY = "qulub-rahima-currency";
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
-  const [code, setCode] = useState<CurrencyCode>("EGP");
+  const [code, setCode] = useState<CurrencyCode>(DEFAULT_CODE);
   const [rates, setRates] = useState<Record<CurrencyCode, number>>({
     EGP: 1,
     USD: CURRENCIES.find((c) => c.code === "USD")!.egpPerUnit,
@@ -48,7 +54,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as CurrencyCode | null;
-      if (saved && CURRENCIES.some((c) => c.code === saved)) setCode(saved);
+      if (saved && SELECTABLE_CURRENCIES.some((c) => c.code === saved)) setCode(saved);
     } catch {
       // ignore inaccessible storage
     }
@@ -81,7 +87,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   };
 
   const currency = useMemo(() => {
-    const base = CURRENCIES.find((c) => c.code === code) ?? CURRENCIES[0];
+    const base =
+      SELECTABLE_CURRENCIES.find((c) => c.code === code) ?? SELECTABLE_CURRENCIES[0];
     return { ...base, egpPerUnit: rates[base.code] };
   }, [code, rates]);
 
