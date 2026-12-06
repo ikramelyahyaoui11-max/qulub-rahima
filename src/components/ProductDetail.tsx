@@ -6,10 +6,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Minus, Plus, ShoppingBasket } from "lucide-react";
 import {
-  ADDON_OPTIONS,
   DELIVERY_NOTE,
   INTENTIONS,
   getProductPrice,
+  getProductPrices,
   type CurrencyKey,
   type Product,
 } from "@/lib/data";
@@ -20,26 +20,24 @@ export default function ProductDetail({ product }: { product: Product }) {
   const { addItem, closeCart } = useCart();
   const { currency } = useCurrency();
   const router = useRouter();
-  const addon = ADDON_OPTIONS[0];
   const [intention, setIntention] = useState(product.defaultIntention);
   const [dedicationName, setDedicationName] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const price = getProductPrice(product, addon, currency.code.toLowerCase() as CurrencyKey);
+  const price = getProductPrice(product, currency.code.toLowerCase() as CurrencyKey);
 
   const buildCartItem = () => {
     const name = dedicationName.trim();
-    const cartId = ["product", product.id, addon, intention, name].join("|");
+    const cartId = ["product", product.id, intention, name].join("|");
     return {
       id: cartId,
       kind: "product" as const,
       refId: product.id,
       name: product.name,
       photo: product.photo,
-      price: getProductPrice(product, addon, "egp"),
+      prices: getProductPrices(product),
       quantity,
-      addon,
       intention,
       dedicationName: name || undefined,
     };

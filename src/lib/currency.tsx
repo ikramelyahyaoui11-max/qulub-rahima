@@ -8,53 +8,50 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { DEFAULT_SAR_PER_EUR } from "./data";
 
-export type CurrencyCode = "EGP" | "USD" | "SAR" | "EUR";
+export type CurrencyCode = "SAR" | "EUR";
 
 export type Currency = {
   code: CurrencyCode;
   label: string;
   symbol: string;
-  /** how many EGP make up one unit of this currency (approximate) */
-  egpPerUnit: number;
 };
 
 export const CURRENCIES: Currency[] = [
-  { code: "EGP", label: "جنيه مصري", symbol: "ج.م", egpPerUnit: 1 },
-  { code: "USD", label: "دولار", symbol: "$", egpPerUnit: 49 },
-  { code: "SAR", label: "ريال سعودي", symbol: "ر.س", egpPerUnit: 13.05 },
-  { code: "EUR", label: "يورو", symbol: "€", egpPerUnit: 53 },
+  { code: "SAR", label: "ريال سعودي", symbol: "ر.س" },
+  { code: "EUR", label: "يورو", symbol: "€" },
 ];
 
-/** Currencies visitors can pick. Prices are still stored in EGP and converted. */
-export const SELECTABLE_CURRENCIES: Currency[] = CURRENCIES.filter(
-  (c) => c.code === "SAR" || c.code === "EUR",
-);
-const DEFAULT_CODE: CurrencyCode = "SAR";
+/** A price in SAR, with an optional hand-set EUR price (otherwise converted from SAR). */
+export type Prices = { sar: number; eur?: number };
+
+/** `prices` multiplied by a quantity. */
+export function timesPrices(prices: Prices, quantity: number): Prices {
+  return { sar: prices.sar * quantity, eur: prices.eur === undefined ? undefined : prices.eur * quantity };
+}
 
 type CurrencyContextValue = {
   currency: Currency;
   setCurrencyCode: (code: CurrencyCode) => void;
-  convert: (amountEGP: number) => number;
-  format: (amountEGP: number) => { amount: string; symbol: string };
+  /** The amount of `prices` in the active currency. */
+  pick: (prices: Prices) => number;
+  format: (prices: Prices) => { amount: string; symbol: string };
+  /** Formats the total of `items` (unit prices × quantity) in the active currency. */
+  formatTotal: (items: { prices: Prices; quantity: number }[]) => { amount: string; symbol: string };
 };
 
 const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 const STORAGE_KEY = "qulub-rahima-currency";
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
-  const [code, setCode] = useState<CurrencyCode>(DEFAULT_CODE);
-  const [rates, setRates] = useState<Record<CurrencyCode, number>>({
-    EGP: 1,
-    USD: CURRENCIES.find((c) => c.code === "USD")!.egpPerUnit,
-    SAR: CURRENCIES.find((c) => c.code === "SAR")!.egpPerUnit,
-    EUR: CURRENCIES.find((c) => c.code === "EUR")!.egpPerUnit,
-  });
+  const [code, setCode] = useState<CurrencyCode>("SAR");
+  const [sarPerEur, setSarPerEur] = useState(DEFAULT_SAR_PER_EUR);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as CurrencyCode | null;
-      if (saved && SELECTABLE_CURRENCIES.some((c) => c.code === saved)) setCode(saved);
+      if (saved && CURRENCIES.some((c) => c.code === saved)) setCode(saved);
     } catch {
       // ignore inaccessible storage
     }
@@ -63,17 +60,13 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     fetch("/api/settings", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
-      .then((settings: { usdRate?: number; sarRate?: number; eurRate?: number } | null) => {
-        if (!settings) return;
-        setRates((prev) => ({
-          ...prev,
-          USD: typeof settings.usdRate === "number" ? settings.usdRate : prev.USD,
-          SAR: typeof settings.sarRate === "number" ? settings.sarRate : prev.SAR,
-          EUR: typeof settings.eurRate === "number" ? settings.eurRate : prev.EUR,
-        }));
+      .then((settings: { sarPerEur?: number } | null) => {
+        if (settings && typeof settings.sarPerEur === "number" && settings.sarPerEur > 0) {
+          setSarPerEur(settings.sarPerEur);
+        }
       })
       .catch(() => {
-        // keep default rates if the request fails
+        // keep the default rate if the request fails
       });
   }, []);
 
@@ -86,22 +79,23 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const currency = useMemo(() => {
-    const base =
-      SELECTABLE_CURRENCIES.find((c) => c.code === code) ?? SELECTABLE_CURRENCIES[0];
-    return { ...base, egpPerUnit: rates[base.code] };
-  }, [code, rates]);
+  const currency = useMemo(() => CURRENCIES.find((c) => c.code === code) ?? CURRENCIES[0], [code]);
 
-  const convert = (amountEGP: number) => amountEGP / currency.egpPerUnit;
+  const pick = (prices: Prices) =>
+    currency.code === "EUR" ? (prices.eur ?? prices.sar / sarPerEur) : prices.sar;
 
-  const format = (amountEGP: number) => {
-    const value = convert(amountEGP);
-    const rounded = Math.round(value);
-    return { amount: rounded.toLocaleString("en-US"), symbol: currency.symbol };
-  };
+  const format = (prices: Prices) => ({
+    amount: Math.round(pick(prices)).toLocaleString("en-US"),
+    symbol: currency.symbol,
+  });
+
+  const formatTotal = (items: { prices: Prices; quantity: number }[]) => ({
+    amount: Math.round(items.reduce((sum, i) => sum + pick(i.prices) * i.quantity, 0)).toLocaleString("en-US"),
+    symbol: currency.symbol,
+  });
 
   return (
-    <CurrencyContext.Provider value={{ currency, setCurrencyCode, convert, format }}>
+    <CurrencyContext.Provider value={{ currency, setCurrencyCode, pick, format, formatTotal }}>
       {children}
     </CurrencyContext.Provider>
   );
@@ -113,8 +107,8 @@ export function useCurrency() {
   return ctx;
 }
 
-/** Convenience hook: format one EGP amount into the active currency. */
-export function usePrice(amountEGP: number) {
+/** Convenience hook: format one price into the active currency. */
+export function usePrice(prices: Prices) {
   const { format } = useCurrency();
-  return format(amountEGP);
+  return format(prices);
 }

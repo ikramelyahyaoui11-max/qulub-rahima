@@ -4,34 +4,32 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Copy, MessageCircle, ShoppingBasket } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { useCurrency } from "@/lib/currency";
-import { ADDON_OPTIONS, BRAND, INTENTIONS } from "@/lib/data";
+import { timesPrices, useCurrency, type Prices } from "@/lib/currency";
+import { BRAND, INTENTIONS } from "@/lib/data";
 import { submitOrderAction } from "@/app/booking/actions";
 
 function itemLine(
   item: {
     name: string;
     quantity: number;
-    price: number;
-    addon?: string;
+    prices: Prices;
     intention?: string;
     dedicationName?: string;
   },
-  format: (amountEGP: number) => { amount: string; symbol: string }
+  format: (prices: Prices) => { amount: string; symbol: string }
 ) {
   const details: string[] = [];
-  if (item.addon && item.addon !== ADDON_OPTIONS[0]) details.push(`الإضافات: ${item.addon}`);
   if (item.intention) details.push(`النية: ${item.intention}`);
   if (item.dedicationName) details.push(`الاسم عند التوثيق: ${item.dedicationName}`);
   const detailStr = details.length ? ` (${details.join(" - ")})` : "";
-  const { amount, symbol } = format(item.price * item.quantity);
+  const { amount, symbol } = format(timesPrices(item.prices, item.quantity));
   return `${item.name}${detailStr} × ${item.quantity} — ${amount} ${symbol}`;
 }
 
 export default function BookingForm() {
-  const { items, totalPrice, updateItem, clearCart } = useCart();
-  const { currency, format } = useCurrency();
-  const total = format(totalPrice);
+  const { items, updateItem, clearCart } = useCart();
+  const { currency, format, formatTotal, pick } = useCurrency();
+  const total = formatTotal(items);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
@@ -58,12 +56,11 @@ export default function BookingForm() {
       items: items.map((item) => ({
         name: item.name,
         quantity: item.quantity,
-        price: item.price,
-        addon: item.addon,
+        price: pick(item.prices),
         intention: item.intention,
         dedicationName: item.dedicationName,
       })),
-      totalEGP: totalPrice,
+      total: items.reduce((sum, item) => sum + pick(item.prices) * item.quantity, 0),
       totalDisplay: total.amount,
       currencyCode: currency.code,
       currencySymbol: currency.symbol,
@@ -251,7 +248,7 @@ export default function BookingForm() {
           <span className="font-bold text-brand-green-900">ملخص الطلب</span>
           <div className="flex flex-col divide-y divide-black/5 rounded-lg bg-brand-cream-100 p-3">
             {items.map((item) => {
-              const lineTotal = format(item.price * item.quantity);
+              const lineTotal = format(timesPrices(item.prices, item.quantity));
               return (
               <div key={item.id} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
                 <p className="text-brand-green-900/80">

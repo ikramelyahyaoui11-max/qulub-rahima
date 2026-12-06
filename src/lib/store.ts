@@ -3,6 +3,7 @@ import {
   OTHER_PROJECTS as SEED_OTHER_PROJECTS,
   type Product,
   type OtherProject,
+  DEFAULT_SAR_PER_EUR,
 } from "./data";
 import { readJSON, writeJSON, updateJSON } from "./storage";
 
@@ -16,7 +17,8 @@ const STARTING_ORDER_NUMBER = 1800;
 export type OrderItem = {
   name: string;
   quantity: number;
-  price: number; // in EGP
+  /** Unit price in the order's currency (EGP for orders placed before the switch to SAR). */
+  price: number;
   addon?: string;
   intention?: string;
   dedicationName?: string;
@@ -29,7 +31,10 @@ export type Order = {
   phone: string;
   whatsappNumber?: string;
   items: OrderItem[];
-  totalEGP: number;
+  /** Total in the order's currency. */
+  total?: number;
+  /** Legacy: total in EGP, set on orders placed before the switch to SAR. */
+  totalEGP?: number;
   totalDisplay: string;
   currencyCode: string;
   currencySymbol: string;
@@ -38,12 +43,14 @@ export type Order = {
 };
 
 export type Settings = {
-  usdRate: number;
-  sarRate: number;
-  eurRate: number;
+  /** How many SAR make one EUR; converts other-project prices to EUR. */
+  sarPerEur: number;
 };
 
-const DEFAULT_SETTINGS: Settings = { usdRate: 49, sarRate: 13.05, eurRate: 53 };
+/** Settings as stored; older saves hold EGP rates instead of sarPerEur. */
+type StoredSettings = Partial<Settings> & { usdRate?: number; sarRate?: number; eurRate?: number };
+
+const LEGACY_EGP_PER_SAR = 13.05;
 
 export async function getProducts(): Promise<Product[]> {
   return readJSON(PRODUCTS_KEY, SEED_PRODUCTS);
@@ -54,7 +61,14 @@ export async function saveProducts(products: Product[]): Promise<void> {
 }
 
 export async function getOtherProjects(): Promise<OtherProject[]> {
-  return readJSON(OTHER_PROJECTS_KEY, SEED_OTHER_PROJECTS);
+  const projects = await readJSON<OtherProject[]>(OTHER_PROJECTS_KEY, SEED_OTHER_PROJECTS);
+  if (projects.every((p) => typeof p.priceSar === "number")) return projects;
+  // Projects saved before the switch to SAR only have an EGP price: convert it.
+  const stored = await readJSON<StoredSettings>(SETTINGS_KEY, {});
+  const egpPerSar = stored.sarRate && stored.sarRate > 0 ? stored.sarRate : LEGACY_EGP_PER_SAR;
+  return projects.map((p) =>
+    typeof p.priceSar === "number" ? p : { ...p, priceSar: Math.round((p.price ?? 0) / egpPerSar) }
+  );
 }
 
 export async function saveOtherProjects(projects: OtherProject[]): Promise<void> {
@@ -62,15 +76,45 @@ export async function saveOtherProjects(projects: OtherProject[]): Promise<void>
 }
 
 export async function getSettings(): Promise<Settings> {
-  return readJSON(SETTINGS_KEY, DEFAULT_SETTINGS);
+  const stored = await readJSON<StoredSettings>(SETTINGS_KEY, {});
+  if (typeof stored.sarPerEur === "number" && stored.sarPerEur > 0) return { sarPerEur: stored.sarPerEur };
+  if (stored.eurRate && stored.sarRate) {
+    return { sarPerEur: Math.round((stored.eurRate / stored.sarRate) * 100) / 100 };
+  }
+  return { sarPerEur: DEFAULT_SAR_PER_EUR };
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {
-  await writeJSON(SETTINGS_KEY, settings);
+  // Keep the legacy EGP rates: getOtherProjects still needs them for unconverted projects.
+  await updateJSON<StoredSettings>(SETTINGS_KEY, {}, (stored) => ({ ...stored, ...settings }));
 }
 
+const LEGACY_EGP_PER_EUR = 53;
+
 export async function getOrders(): Promise<Order[]> {
-  return readJSON(ORDERS_KEY, []);
+  const orders = await readJSON<Order[]>(ORDERS_KEY, []);
+  if (orders.every((o) => o.totalEGP === undefined)) return orders;
+  // Orders placed before the switch to SAR hold EGP prices: show them in SAR (or EUR if paid in EUR).
+  const stored = await readJSON<StoredSettings>(SETTINGS_KEY, {});
+  const egpPerSar = stored.sarRate && stored.sarRate > 0 ? stored.sarRate : LEGACY_EGP_PER_SAR;
+  const egpPerEur = stored.eurRate && stored.eurRate > 0 ? stored.eurRate : LEGACY_EGP_PER_EUR;
+  return orders.map((o) => (o.totalEGP === undefined ? o : convertLegacyOrder(o, o.totalEGP, egpPerSar, egpPerEur)));
+}
+
+function convertLegacyOrder(order: Order, totalEGP: number, egpPerSar: number, egpPerEur: number): Order {
+  const inEur = order.currencyCode === "EUR";
+  const rate = inEur ? egpPerEur : egpPerSar;
+  const total = Math.round(totalEGP / rate);
+  return {
+    ...order,
+    items: order.items.map((i) => ({ ...i, price: i.price / rate })),
+    total,
+    totalEGP: undefined,
+    // Orders shown in EUR or SAR keep their figure; EGP and USD ones are restated in SAR.
+    ...(inEur || order.currencyCode === "SAR"
+      ? {}
+      : { totalDisplay: total.toLocaleString("en-US"), currencyCode: "SAR", currencySymbol: "ر.س" }),
+  };
 }
 
 export async function addOrder(order: Order): Promise<void> {

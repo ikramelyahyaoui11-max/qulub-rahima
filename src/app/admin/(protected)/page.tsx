@@ -32,7 +32,7 @@ export default async function AdminDashboardPage() {
       href: "/admin/currency",
       icon: Coins,
       title: "أسعار الصرف",
-      description: "تحديث سعر الدولار والريال السعودي",
+      description: "تحديث سعر اليورو مقابل الريال السعودي",
     },
   ];
 

@@ -4,14 +4,14 @@ import { useMemo, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Minus, Plus, Search, ShoppingBasket, Users, X } from "lucide-react";
-import { ADDON_OPTIONS, getProductPrice, type CurrencyKey, type Product } from "@/lib/data";
+import { getProductPrice, getProductPrices, type CurrencyKey, type Product } from "@/lib/data";
 import { useCart } from "@/lib/cart";
 import { useCurrency } from "@/lib/currency";
 
 function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
   const { currency } = useCurrency();
-  const price = getProductPrice(product, ADDON_OPTIONS[0], currency.code.toLowerCase() as CurrencyKey);
+  const price = getProductPrice(product, currency.code.toLowerCase() as CurrencyKey);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -23,14 +23,13 @@ function ProductCard({ product }: { product: Product }) {
 
   const handleAddToCart = () => {
     addItem({
-      id: `product|${product.id}|${ADDON_OPTIONS[0]}|${product.defaultIntention}|`,
+      id: `product|${product.id}|${product.defaultIntention}|`,
       kind: "product",
       refId: product.id,
       name: product.name,
       photo: product.photo,
-      price: getProductPrice(product, ADDON_OPTIONS[0], "egp"),
+      prices: getProductPrices(product),
       quantity: qty,
-      addon: ADDON_OPTIONS[0],
       intention: product.defaultIntention,
     });
     setAdded(true);
@@ -174,8 +173,8 @@ export default function Products({ products }: { products: Product[] }) {
 
     if (sort !== "default") {
       result = [...result].sort((a, b) => {
-        const priceA = getProductPrice(a, ADDON_OPTIONS[0], currency.code.toLowerCase() as CurrencyKey);
-        const priceB = getProductPrice(b, ADDON_OPTIONS[0], currency.code.toLowerCase() as CurrencyKey);
+        const priceA = getProductPrice(a, currency.code.toLowerCase() as CurrencyKey);
+        const priceB = getProductPrice(b, currency.code.toLowerCase() as CurrencyKey);
         return sort === "priceAsc" ? priceA - priceB : priceB - priceA;
       });
     }

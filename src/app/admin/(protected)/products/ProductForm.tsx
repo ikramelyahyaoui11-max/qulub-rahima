@@ -21,39 +21,19 @@ function SubmitButton({ label }: { label: string }) {
 const fieldClass =
   "rounded-lg border border-black/10 bg-brand-cream-100 px-3 py-2 text-brand-green-900 outline-none focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20";
 
-function PriceTierFields({
-  legend,
-  suffix,
-  defaultValue,
-}: {
-  legend: string;
-  suffix: string;
-  defaultValue?: ProductPrice;
-}) {
+function PriceFields({ defaultValue }: { defaultValue?: ProductPrice }) {
   return (
     <fieldset className="rounded-xl border border-black/10 p-3 sm:col-span-2">
-      <legend className="px-1 text-sm font-bold text-brand-green-900">{legend}</legend>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <legend className="px-1 text-sm font-bold text-brand-green-900">السعر</legend>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-xs">
-          <span className="font-semibold text-brand-green-900/80">السعر (ج.م)</span>
+          <span className="font-semibold text-brand-green-900/80">السعر بالريال السعودي (ر.س)</span>
           <input
             type="number"
-            name={`priceEgp${suffix}`}
+            name="priceSar"
             min={0}
             step="1"
-            defaultValue={defaultValue?.egp}
-            required
-            className={fieldClass}
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-xs">
-          <span className="font-semibold text-brand-green-900/80">السعر بالدولار ($)</span>
-          <input
-            type="number"
-            name={`priceUsd${suffix}`}
-            min={0}
-            step="1"
-            defaultValue={defaultValue?.usd}
+            defaultValue={defaultValue?.sar}
             required
             className={fieldClass}
           />
@@ -62,22 +42,10 @@ function PriceTierFields({
           <span className="font-semibold text-brand-green-900/80">السعر باليورو (€)</span>
           <input
             type="number"
-            name={`priceEur${suffix}`}
+            name="priceEur"
             min={0}
             step="1"
             defaultValue={defaultValue?.eur}
-            required
-            className={fieldClass}
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-xs">
-          <span className="font-semibold text-brand-green-900/80">السعر بالريال السعودي (ر.س)</span>
-          <input
-            type="number"
-            name={`priceSar${suffix}`}
-            min={0}
-            step="1"
-            defaultValue={defaultValue?.sar}
             required
             className={fieldClass}
           />
@@ -147,9 +115,7 @@ export default function ProductForm({ product }: { product?: Product }) {
           />
         </label>
 
-        <PriceTierFields legend="السعر بدون إضافات" suffix="" defaultValue={product?.pricing.base} />
-        <PriceTierFields legend="السعر مع (5 كيلو) أرز" suffix="5" defaultValue={product?.pricing.rice5kg} />
-        <PriceTierFields legend="السعر مع (10 كيلو) أرز" suffix="10" defaultValue={product?.pricing.rice10kg} />
+        <PriceFields defaultValue={product?.pricing.base} />
 
         <label className="flex flex-col gap-1.5 text-sm">
           <span className="font-bold text-brand-green-900">الصورة {isEdit ? "(اختياري)" : ""}</span>

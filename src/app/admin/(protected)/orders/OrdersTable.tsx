@@ -20,13 +20,13 @@ function toLocalDateInputValue(iso: string) {
   return `${y}-${m}-${day}`;
 }
 
-function itemLine(item: Order["items"][number]) {
+function itemLine(order: Order, item: Order["items"][number]) {
   const details: string[] = [];
-  if (item.addon) details.push(item.addon);
+  if (item.addon && item.addon !== "بدون إضافات") details.push(item.addon);
   if (item.intention) details.push(`النية: ${item.intention}`);
   if (item.dedicationName) details.push(`الاسم عند التوثيق: ${item.dedicationName}`);
   const detailStr = details.length ? ` (${details.join(" - ")})` : "";
-  return `${item.name}${detailStr} × ${item.quantity} — ${(item.price * item.quantity).toLocaleString("en-US")} ج.م`;
+  return `${item.name}${detailStr} × ${item.quantity} — ${Math.round(item.price * item.quantity).toLocaleString("en-US")} ${order.currencySymbol}`;
 }
 
 function csvCell(value: string) {
@@ -51,7 +51,7 @@ function exportToExcel(orders: Order[]) {
     order.name,
     order.phone,
     order.whatsappNumber ?? "",
-    order.items.map(itemLine).join(" | "),
+    order.items.map((item) => itemLine(order, item)).join(" | "),
     order.totalDisplay,
     order.currencySymbol,
     order.contacted ? "نعم" : "لا",
@@ -192,7 +192,7 @@ export default function OrdersTable({ orders }: { orders: Order[] }) {
                   <td className="px-4 py-4 text-brand-green-900/80">
                     <div className="flex flex-col gap-1">
                       {order.items.map((item, i) => (
-                        <p key={i}>{itemLine(item)}</p>
+                        <p key={i}>{itemLine(order, item)}</p>
                       ))}
                     </div>
                   </td>

@@ -57,13 +57,13 @@ export default function OtherProjectForm({ project }: { project?: OtherProject }
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-bold text-brand-green-900">السعر (ج.م)</span>
+          <span className="font-bold text-brand-green-900">السعر بالريال السعودي (ر.س)</span>
           <input
             type="number"
-            name="price"
+            name="priceSar"
             min={1}
             step="1"
-            defaultValue={project?.price}
+            defaultValue={project?.priceSar}
             required
             className="rounded-lg border border-black/10 bg-brand-cream-100 px-3 py-2 text-brand-green-900 outline-none focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20"
           />

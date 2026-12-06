@@ -17,7 +17,7 @@ const CATEGORY_STYLES: Record<string, string> = {
 
 export default function ProjectDetail({ project }: { project: OtherProject }) {
   const { addItem, closeCart } = useCart();
-  const price = usePrice(project.price);
+  const price = usePrice({ sar: project.priceSar });
   const router = useRouter();
   const [dedicationName, setDedicationName] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -34,7 +34,7 @@ export default function ProjectDetail({ project }: { project: OtherProject }) {
       refId: project.id,
       name: project.name,
       photo: project.photo ?? "/logo-mark.png",
-      price: project.price,
+      prices: { sar: project.priceSar },
       quantity,
       dedicationName: name || undefined,
     };

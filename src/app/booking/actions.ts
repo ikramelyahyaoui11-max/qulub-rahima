@@ -8,7 +8,7 @@ export async function submitOrderAction(input: {
   phone: string;
   whatsappNumber?: string;
   items: OrderItem[];
-  totalEGP: number;
+  total: number;
   totalDisplay: string;
   currencyCode: string;
   currencySymbol: string;
@@ -21,7 +21,7 @@ export async function submitOrderAction(input: {
     phone: input.phone.trim(),
     whatsappNumber: input.whatsappNumber?.trim() || undefined,
     items: input.items,
-    totalEGP: input.totalEGP,
+    total: input.total,
     totalDisplay: input.totalDisplay,
     currencyCode: input.currencyCode,
     currencySymbol: input.currencySymbol,

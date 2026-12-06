@@ -16,7 +16,7 @@ const CATEGORY_STYLES: Record<string, string> = {
 
 function ProjectCard({ project }: { project: OtherProject }) {
   const { addItem } = useCart();
-  const price = usePrice(project.price);
+  const price = usePrice({ sar: project.priceSar });
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const gradient = CATEGORY_STYLES[project.category] ?? "from-brand-gold-400 to-brand-green-700";
@@ -34,7 +34,7 @@ function ProjectCard({ project }: { project: OtherProject }) {
       refId: project.id,
       name: project.name,
       photo: project.photo ?? "/logo-mark.png",
-      price: project.price,
+      prices: { sar: project.priceSar },
       quantity: qty,
     });
     setAdded(true);

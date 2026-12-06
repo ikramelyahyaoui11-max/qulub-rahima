@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBasket, Trash2, X } from "lucide-react";
 import { useCart, type CartItem } from "@/lib/cart";
-import { usePrice } from "@/lib/currency";
+import { timesPrices, useCurrency, usePrice } from "@/lib/currency";
 
 function CartLineItem({
   item,
@@ -17,7 +17,7 @@ function CartLineItem({
   onIncrease: () => void;
   onDecrease: () => void;
 }) {
-  const price = usePrice(item.price * item.quantity);
+  const price = usePrice(timesPrices(item.prices, item.quantity));
 
   return (
     <div className="flex items-center justify-between gap-3 py-4">
@@ -61,9 +61,9 @@ function CartLineItem({
 }
 
 export default function CartDrawer() {
-  const { items, isOpen, closeCart, removeItem, updateQuantity, clearCart, totalPrice } =
-    useCart();
-  const total = usePrice(totalPrice);
+  const { items, isOpen, closeCart, removeItem, updateQuantity, clearCart } = useCart();
+  const { formatTotal } = useCurrency();
+  const total = formatTotal(items);
 
   useEffect(() => {
     if (!isOpen) return;

@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { Prices } from "./currency";
 
 export type CartItem = {
   id: string;
@@ -15,9 +16,9 @@ export type CartItem = {
   refId: string;
   name: string;
   photo: string;
-  price: number;
+  /** Unit price. */
+  prices: Prices;
   quantity: number;
-  addon?: string;
   intention?: string;
   dedicationName?: string;
 };
@@ -32,7 +33,6 @@ type CartContextValue = {
   updateItem: (id: string, patch: Partial<CartItem>) => void;
   clearCart: () => void;
   totalCount: number;
-  totalPrice: number;
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
@@ -50,7 +50,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setItems(JSON.parse(raw));
+      if (raw) {
+        // Drop items saved before prices moved to SAR (they only carry an EGP price).
+        const saved = (JSON.parse(raw) as CartItem[]).filter(
+          (i) => i && typeof i.prices?.sar === "number"
+        );
+        setItems(saved);
+      }
     } catch {
       // ignore corrupted or inaccessible storage
     }
@@ -102,10 +108,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const toggleCart = () => setIsOpen((v) => !v);
 
   const totalCount = useMemo(() => items.reduce((sum, i) => sum + i.quantity, 0), [items]);
-  const totalPrice = useMemo(
-    () => items.reduce((sum, i) => sum + i.quantity * i.price, 0),
-    [items]
-  );
 
   return (
     <CartContext.Provider
@@ -117,7 +119,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateItem,
         clearCart,
         totalCount,
-        totalPrice,
         isOpen,
         openCart,
         closeCart,

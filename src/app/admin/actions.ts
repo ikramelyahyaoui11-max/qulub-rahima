@@ -16,7 +16,7 @@ import {
 import { saveUploadedImage } from "@/lib/uploadImage";
 import { isAdminAuthenticated, loginAdmin, logoutAdmin } from "@/lib/adminAuth";
 import { syncAllOrdersToSheet } from "@/lib/googleSheets";
-import type { Product, OtherProject, ProductPrice } from "@/lib/data";
+import type { Product, OtherProject } from "@/lib/data";
 
 export type ActionState = { error?: string; success?: string };
 
@@ -67,23 +67,12 @@ export async function saveProductAction(_prevState: ActionState, formData: FormD
     return { error: "برجاء تعبئة جميع الحقول المطلوبة" };
   }
 
-  const priceFields = {
-    base: { egp: "priceEgp", usd: "priceUsd", sar: "priceSar", eur: "priceEur" },
-    rice5kg: { egp: "priceEgp5", usd: "priceUsd5", sar: "priceSar5", eur: "priceEur5" },
-    rice10kg: { egp: "priceEgp10", usd: "priceUsd10", sar: "priceSar10", eur: "priceEur10" },
-  } as const;
-
-  const pricing: Record<string, ProductPrice> = {};
-  for (const [tier, fields] of Object.entries(priceFields)) {
-    const egp = parsePrice(formData, fields.egp);
-    const usd = parsePrice(formData, fields.usd);
-    const sar = parsePrice(formData, fields.sar);
-    const eur = parsePrice(formData, fields.eur);
-    if (egp === null || usd === null || sar === null || eur === null) {
-      return { error: "برجاء إدخال جميع الأسعار بشكل صحيح (ج.م، $، ر.س، €) لكل مستوى" };
-    }
-    pricing[tier] = { egp, usd, sar, eur };
+  const sar = parsePrice(formData, "priceSar");
+  const eur = parsePrice(formData, "priceEur");
+  if (sar === null || eur === null) {
+    return { error: "برجاء إدخال السعر بالريال السعودي واليورو بشكل صحيح" };
   }
+  const pricing: Product["pricing"] = { base: { sar, eur } };
 
   const products = await getProducts();
   const isEdit = Boolean(id);
@@ -112,7 +101,7 @@ export async function saveProductAction(_prevState: ActionState, formData: FormD
     tag,
     rating: existing?.rating ?? 5,
     defaultIntention,
-    pricing: pricing as Product["pricing"],
+    pricing,
     photo,
     hasPosterPhoto,
   };
@@ -147,14 +136,14 @@ export async function saveOtherProjectAction(
   const name = String(formData.get("name") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
   const category = String(formData.get("category") ?? "").trim();
-  const priceRaw = String(formData.get("price") ?? "").trim();
+  const priceRaw = String(formData.get("priceSar") ?? "").trim();
   const imageFile = formData.get("image") as File | null;
 
   if (!name || !description || !category || !priceRaw) {
     return { error: "برجاء تعبئة جميع الحقول المطلوبة" };
   }
-  const price = Number(priceRaw);
-  if (!Number.isFinite(price) || price <= 0) {
+  const priceSar = Number(priceRaw);
+  if (!Number.isFinite(priceSar) || priceSar <= 0) {
     return { error: "السعر غير صالح" };
   }
 
@@ -178,7 +167,7 @@ export async function saveOtherProjectAction(
     category,
     name,
     description,
-    price,
+    priceSar,
     photo,
   };
 
@@ -208,19 +197,12 @@ export async function saveSettingsAction(
 ): Promise<ActionState> {
   await requireAdmin();
 
-  const usdRate = Number(formData.get("usdRate"));
-  const sarRate = Number(formData.get("sarRate"));
-  const eurRate = Number(formData.get("eurRate"));
-
-  if (
-    !Number.isFinite(usdRate) || usdRate <= 0 ||
-    !Number.isFinite(sarRate) || sarRate <= 0 ||
-    !Number.isFinite(eurRate) || eurRate <= 0
-  ) {
-    return { error: "القيم غير صالحة" };
+  const sarPerEur = Number(formData.get("sarPerEur"));
+  if (!Number.isFinite(sarPerEur) || sarPerEur <= 0) {
+    return { error: "القيمة غير صالحة" };
   }
 
-  await saveSettings({ usdRate, sarRate, eurRate });
+  await saveSettings({ sarPerEur });
   revalidatePath("/", "layout");
 
   return { success: "تم حفظ أسعار الصرف" };

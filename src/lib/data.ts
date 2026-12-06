@@ -26,21 +26,22 @@ export const HERO_CATEGORIES = [
   "العقيقة",
 ];
 
-export type CurrencyKey = "egp" | "usd" | "sar" | "eur";
+export type CurrencyKey = "sar" | "eur";
 
+/** Prices are entered by hand per currency in /admin. */
 export type ProductPrice = {
-  egp: number;
-  usd: number;
   sar: number;
-  /** Optional so existing saved products (from before EUR support) don't break; falls back to an estimate from USD. */
   eur?: number;
+  /** Legacy fields kept so products saved before the switch to SAR still load. */
+  egp?: number;
+  usd?: number;
 };
 
-/** Manually-set prices per addon tier — no automatic currency conversion, matching how the admin enters them. */
 export type ProductPricing = {
-  base: ProductPrice; // بدون إضافات
-  rice5kg: ProductPrice; // مع (5 كيلو) أرز
-  rice10kg: ProductPrice; // مع (10 كيلو) أرز
+  base: ProductPrice;
+  /** Legacy rice add-on tiers; no longer shown or edited. */
+  rice5kg?: ProductPrice;
+  rice10kg?: ProductPrice;
 };
 
 export type Product = {
@@ -57,23 +58,19 @@ export type Product = {
   hasPosterPhoto?: boolean;
 };
 
-/** Looks up the manually-set price for a given addon selection and currency. */
-export function getProductPrice(
-  product: Product,
-  addon: string,
-  currencyKey: CurrencyKey
-): number {
-  const tier =
-    addon === ADDON_OPTIONS[1]
-      ? product.pricing.rice5kg
-      : addon === ADDON_OPTIONS[2]
-        ? product.pricing.rice10kg
-        : product.pricing.base;
-  if (currencyKey === "eur" && tier.eur === undefined) {
-    // Estimate from USD for products saved before EUR pricing existed.
-    return Math.round(tier.usd * 0.93);
-  }
-  return tier[currencyKey] ?? 0;
+/** Default number of SAR in one EUR, used when no rate is saved yet. */
+export const DEFAULT_SAR_PER_EUR = 4.06;
+
+/** The product's unit prices, as stored in the cart. */
+export function getProductPrices(product: Product): { sar: number; eur?: number } {
+  return { sar: product.pricing.base.sar, eur: product.pricing.base.eur };
+}
+
+/** The product's manually-set price in the given currency. */
+export function getProductPrice(product: Product, currencyKey: CurrencyKey): number {
+  const tier = product.pricing.base;
+  if (currencyKey === "eur") return tier.eur ?? Math.round(tier.sar / DEFAULT_SAR_PER_EUR);
+  return tier.sar;
 }
 
 /** Seed data — used to bootstrap data/products.json on first run. After that, the JSON file (editable from /admin) is the source of truth. */
@@ -88,9 +85,7 @@ export const PRODUCTS: Product[] = [
     rating: 5,
     defaultIntention: "عقيقة",
     pricing: {
-      base: { egp: 1900, usd: 40, sar: 150, eur: 37 },
-      rice5kg: { egp: 2250, usd: 50, sar: 190, eur: 46 },
-      rice10kg: { egp: 2600, usd: 60, sar: 230, eur: 56 },
+      base: { sar: 150, eur: 37 },
     },
     photo: "/products/goat.jpg",
     hasPosterPhoto: true,
@@ -105,9 +100,7 @@ export const PRODUCTS: Product[] = [
     rating: 5,
     defaultIntention: "عقيقة",
     pricing: {
-      base: { egp: 2500, usd: 60, sar: 240, eur: 56 },
-      rice5kg: { egp: 2850, usd: 70, sar: 280, eur: 65 },
-      rice10kg: { egp: 3200, usd: 80, sar: 320, eur: 74 },
+      base: { sar: 240, eur: 56 },
     },
     photo: "/products/sheep.jpg",
     hasPosterPhoto: true,
@@ -122,9 +115,7 @@ export const PRODUCTS: Product[] = [
     rating: 5,
     defaultIntention: "أضحية",
     pricing: {
-      base: { egp: 4200, usd: 85, sar: 320, eur: 79 },
-      rice5kg: { egp: 4550, usd: 95, sar: 360, eur: 88 },
-      rice10kg: { egp: 4900, usd: 105, sar: 400, eur: 98 },
+      base: { sar: 320, eur: 79 },
     },
     photo: "/products/ram.jpg",
     hasPosterPhoto: true,
@@ -139,9 +130,7 @@ export const PRODUCTS: Product[] = [
     rating: 5,
     defaultIntention: "أضحية",
     pricing: {
-      base: { egp: 10000, usd: 200, sar: 750, eur: 186 },
-      rice5kg: { egp: 10350, usd: 210, sar: 790, eur: 195 },
-      rice10kg: { egp: 10700, usd: 220, sar: 830, eur: 205 },
+      base: { sar: 750, eur: 186 },
     },
     photo: "/products/calf.jpg",
     hasPosterPhoto: true,
@@ -156,16 +145,12 @@ export const PRODUCTS: Product[] = [
     rating: 5,
     defaultIntention: "أضحية",
     pricing: {
-      base: { egp: 13000, usd: 265, sar: 1000, eur: 246 },
-      rice5kg: { egp: 13350, usd: 275, sar: 1040, eur: 256 },
-      rice10kg: { egp: 13700, usd: 285, sar: 1080, eur: 265 },
+      base: { sar: 1000, eur: 246 },
     },
     photo: "/products/cow.jpg",
     hasPosterPhoto: true,
   },
 ];
-
-export const ADDON_OPTIONS = ["بدون إضافات", "مع (5 كيلو) أرز", "مع (10 كيلو) أرز"];
 
 export const INTENTIONS = ["أضحية", "عقيقة", "صدقة", "نذر", "كفارة يمين", "إطعام"];
 
@@ -177,7 +162,10 @@ export type OtherProject = {
   category: string;
   name: string;
   description: string;
-  price: number;
+  /** Price in SAR. */
+  priceSar: number;
+  /** Legacy price in EGP, from before the switch to SAR. */
+  price?: number;
   photo?: string;
 };
 
@@ -189,7 +177,7 @@ export const OTHER_PROJECTS: OtherProject[] = [
     name: "مشروع النعجة الحامل",
     description:
       "نعجة حامل أو وشك على الحمل، تُسلّم لأسرة فقيرة لتربيتها والاستفادة من إنتاجها وليست ذبحها",
-    price: 2600,
+    priceSar: 199,
   },
   {
     id: "solar-lighting",
@@ -197,7 +185,7 @@ export const OTHER_PROJECTS: OtherProject[] = [
     name: "إنارة منزل بالطاقة الشمسية",
     description:
       "لوح طاقة شمسية وبطارية ولمبات، توضع في بيت ليس فيه إنارة",
-    price: 5000,
+    priceSar: 383,
   },
   {
     id: "blanket",
@@ -205,7 +193,7 @@ export const OTHER_PROJECTS: OtherProject[] = [
     name: "بطانية",
     description:
       "بطانية تُسلّم لأسرة فقيرة أو للعمال والفقراء، من الصدقات الجارية المهمة في هذا الوقت",
-    price: 1000,
+    priceSar: 77,
   },
   {
     id: "water-well-egypt",
@@ -213,21 +201,21 @@ export const OTHER_PROJECTS: OtherProject[] = [
     name: "بئر مياه (مصر)",
     description:
       "حفر مواسير مياه جوفية بموتور وحنفية وخزان مياه 500 لتر، التنفيذ خلال 10 أيام مع نوثيق بالحفر والتنفيذ ورقمه",
-    price: 8000,
+    priceSar: 613,
   },
   {
     id: "water-well-tanzania-pump",
     category: "صدقة جارية",
     name: "بئر تنزانيا (بالطرمبة)",
     description: "حفر بئر مزود بطرمبة نوفير مياه الشرب النظيفة لأهالي تنزانيا",
-    price: 50000,
+    priceSar: 3831,
   },
   {
     id: "water-well-tanzania-manual",
     category: "صدقة جارية",
     name: "بئر تنزانيا (يدوي)",
     description: "حفر بئر يدوي نوفير مياه الشرب النظيفة لأهالي تنزانيا",
-    price: 25000,
+    priceSar: 1916,
   },
   {
     id: "sewing-kiosk",
@@ -235,7 +223,7 @@ export const OTHER_PROJECTS: OtherProject[] = [
     name: "كشك أكل صغير / ماكينة خياطة",
     description:
       "مشروع صغير (كشك أكل أو ماكينة خياطة) يساعد أسرة على الاعتماد على نفسها ونوفير مصدر رزق",
-    price: 10000,
+    priceSar: 766,
   },
 ];
 
