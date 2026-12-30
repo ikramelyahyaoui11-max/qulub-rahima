@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy, MessageCircle, ShoppingBasket } from "lucide-react";
+import { ArrowRight, Check, Copy, MessageCircle, ShoppingCart } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { timesPrices, useCurrency, type Prices } from "@/lib/currency";
 import { BRAND, INTENTIONS } from "@/lib/data";
@@ -176,7 +176,7 @@ export default function BookingForm() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6 lg:px-8">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-cream-200 text-brand-green-800">
-          <ShoppingBasket className="h-7 w-7" />
+          <ShoppingCart className="h-7 w-7" />
         </span>
         <h1 className="mt-5 text-2xl font-extrabold text-brand-green-900">سلتك فارغة</h1>
         <p className="mt-2 text-brand-green-900/70">

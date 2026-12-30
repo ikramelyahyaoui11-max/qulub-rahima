@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, ShoppingBasket } from "lucide-react";
+import { MessageCircle, ShoppingCart } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { BRAND } from "@/lib/data";
 
@@ -16,8 +16,8 @@ export default function FloatingActions() {
           className="relative flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold-500 text-white shadow-lg transition-transform hover:scale-105 sm:h-11 sm:w-11"
           aria-label="السلة"
         >
-          <ShoppingBasket className="h-5 w-5" />
-          <span className="absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand-green-800 px-1 text-[10px] font-bold text-white">
+          <ShoppingCart className="h-5 w-5" />
+          <span className="absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#e57373] px-1 text-[10px] font-bold text-white">
             {totalCount}
           </span>
         </button>

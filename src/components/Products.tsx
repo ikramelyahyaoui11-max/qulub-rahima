@@ -3,7 +3,7 @@
 import { useMemo, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Minus, Plus, Search, ShoppingBasket, Users, X } from "lucide-react";
+import { Check, Minus, Plus, Search, ShoppingCart, Users, X } from "lucide-react";
 import { getProductPrice, getProductPrices, type CurrencyKey, type Product } from "@/lib/data";
 import { useCart } from "@/lib/cart";
 import { useCurrency } from "@/lib/currency";
@@ -131,7 +131,7 @@ function ProductCard({ product }: { product: Product }) {
             </>
           ) : (
             <>
-              <ShoppingBasket className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               أضف للسلة
             </>
           )}

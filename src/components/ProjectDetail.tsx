@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Minus, Plus, ShoppingBasket } from "lucide-react";
+import { ArrowRight, Check, Minus, Plus, ShoppingCart } from "lucide-react";
 import { DELIVERY_NOTE, type OtherProject } from "@/lib/data";
 import { useCart } from "@/lib/cart";
 import { usePrice } from "@/lib/currency";
@@ -108,7 +108,7 @@ export default function ProjectDetail({ project }: { project: OtherProject }) {
                   </>
                 ) : (
                   <>
-                    <ShoppingBasket className="h-4 w-4" />
+                    <ShoppingCart className="h-4 w-4" />
                     أضف للسلة
                   </>
                 )}

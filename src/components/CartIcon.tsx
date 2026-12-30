@@ -1,6 +1,6 @@
 "use client";
 
-import { ShoppingBasket } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/lib/cart";
 
 export default function CartIcon({ className = "" }: { className?: string }) {
@@ -10,15 +10,13 @@ export default function CartIcon({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggleCart}
-      aria-label="السلة"
+      aria-label={`السلة: ${totalCount}`}
       className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-brand-green-700/10 ${className}`}
     >
-      <ShoppingBasket className="h-5 w-5" />
-      {totalCount > 0 && (
-        <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand-green-800 px-1 text-[10px] font-bold text-white">
-          {totalCount}
-        </span>
-      )}
+      <ShoppingCart className="h-6 w-6" />
+      <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#e57373] px-1 text-[11px] font-bold leading-none text-white">
+        {totalCount}
+      </span>
     </button>
   );
 }

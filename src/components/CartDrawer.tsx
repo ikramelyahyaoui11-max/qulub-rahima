@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { Minus, Plus, ShoppingBasket, Trash2, X } from "lucide-react";
+import { Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
 import { useCart, type CartItem } from "@/lib/cart";
 import { timesPrices, useCurrency, usePrice } from "@/lib/currency";
 
@@ -111,7 +111,7 @@ export default function CartDrawer() {
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-cream-200 text-brand-green-800">
-              <ShoppingBasket className="h-6 w-6" />
+              <ShoppingCart className="h-6 w-6" />
             </span>
             <p className="font-bold text-brand-green-900">سلتك فارغة</p>
             <p className="text-sm text-brand-green-900/60">
