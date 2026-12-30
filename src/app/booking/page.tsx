@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingActions from "@/components/FloatingActions";
 import BookingForm from "@/components/BookingForm";
 
 export const metadata: Metadata = {
@@ -16,7 +15,6 @@ export default function BookingPage() {
         <BookingForm />
       </main>
       <Footer />
-      <FloatingActions />
     </>
   );
 }

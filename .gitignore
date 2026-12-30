@@ -43,3 +43,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original recordings; the site uses the light copies in /public
+/audio/
+/video/
+/video2/

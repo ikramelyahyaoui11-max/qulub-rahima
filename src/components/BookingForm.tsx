@@ -148,8 +148,8 @@ export default function BookingForm() {
               ))}
             </ul>
             <div className="mt-3 flex items-center justify-between border-t border-black/10 pt-3 text-base font-extrabold text-brand-green-900">
-              <span dir="ltr">{confirmed.total}</span>
               <span>الإجمالي</span>
+              <span>{confirmed.total}</span>
             </div>
           </div>
 
@@ -190,7 +190,7 @@ export default function BookingForm() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 lg:py-10 lg:px-8">
       <Link
         href="/"
         className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/5 bg-white px-4 py-2 text-sm font-semibold text-brand-green-800 shadow-sm transition-colors hover:border-brand-gold-500/40 hover:text-brand-gold-600"
@@ -200,15 +200,14 @@ export default function BookingForm() {
       </Link>
 
       <div className="text-center">
-        <span className="section-eyebrow">Booking</span>
-        <h1 className="mt-3 text-3xl font-extrabold text-brand-green-900">إتمام الحجز</h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-green-900">إتمام الحجز</h1>
         <div className="mx-auto mt-2 h-1 w-14 rounded-full bg-brand-gold-500" />
         <p className="mx-auto mt-4 max-w-md text-brand-green-900/70">
           املأ بياناتك وسيتم تأكيد طلبك فورًا على الشاشة، ويمكنك إرساله عبر واتساب لمتابعة أسرع
         </p>
       </div>
 
-      <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-black/5 bg-white p-6 text-right shadow-sm">
+      <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-black/5 bg-white p-4 text-right shadow-sm sm:p-6">
         <label className="flex flex-col gap-1.5 text-sm">
           <span className="font-bold text-brand-green-900">الاسم</span>
           <input
@@ -216,7 +215,7 @@ export default function BookingForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="اكتب اسمك الكامل"
-            className="rounded-lg border border-black/10 bg-brand-cream-100 px-3 py-2 text-brand-green-900 outline-none transition-colors placeholder:text-brand-green-900/40 focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20"
+            className="rounded-lg border border-black/10 bg-brand-cream-100 px-3 py-3 text-brand-green-900 outline-none transition-colors placeholder:text-brand-green-900/40 focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20"
           />
         </label>
 
@@ -228,7 +227,7 @@ export default function BookingForm() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="01xxxxxxxxx"
-            className="rounded-lg border border-black/10 bg-brand-cream-100 px-3 py-2 text-right text-brand-green-900 outline-none transition-colors placeholder:text-brand-green-900/40 focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20"
+            className="rounded-lg border border-black/10 bg-brand-cream-100 px-3 py-3 text-right text-brand-green-900 outline-none transition-colors placeholder:text-brand-green-900/40 focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20"
           />
         </label>
 
@@ -240,7 +239,7 @@ export default function BookingForm() {
             value={whatsappNumber}
             onChange={(e) => setWhatsappNumber(e.target.value)}
             placeholder="01xxxxxxxxx (إن كان مختلفًا)"
-            className="rounded-lg border border-black/10 bg-brand-cream-100 px-3 py-2 text-right text-brand-green-900 outline-none transition-colors placeholder:text-brand-green-900/40 focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20"
+            className="rounded-lg border border-black/10 bg-brand-cream-100 px-3 py-3 text-right text-brand-green-900 outline-none transition-colors placeholder:text-brand-green-900/40 focus:border-brand-gold-500 focus:ring-2 focus:ring-brand-gold-500/20"
           />
         </label>
 
@@ -281,13 +280,13 @@ export default function BookingForm() {
         </div>
 
         <div className="flex items-center justify-between text-lg font-extrabold text-brand-green-900">
+          <span>الإجمالي:</span>
           <span>
             {total.amount}
             <span className="mr-1 text-sm font-medium text-brand-green-900/60">
               {total.symbol}
             </span>
           </span>
-          <span>الإجمالي:</span>
         </div>
 
         <button

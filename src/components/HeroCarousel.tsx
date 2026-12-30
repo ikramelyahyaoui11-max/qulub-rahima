@@ -24,9 +24,9 @@ export default function HeroCarousel() {
   const secondaryIndex = (index + 1) % count;
 
   return (
-    <div className="relative">
+    <div className="relative mx-auto w-full max-w-md lg:mx-0">
       <div className="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-br from-brand-gold-400/40 to-brand-green-700/40 blur-xl" />
-      <div className="shadow-brand relative h-[340px] w-full max-w-md overflow-hidden rounded-[2rem] bg-brand-green-900 ring-4 ring-white sm:h-[420px]">
+      <div className="shadow-brand relative h-[300px] w-full overflow-hidden rounded-[2rem] bg-brand-green-900 ring-4 ring-white sm:h-[420px]">
         {IMPACT_PHOTOS.map((photo, i) => (
           <Image
             key={photo.src}
@@ -42,14 +42,14 @@ export default function HeroCarousel() {
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-brand-green-950/70 via-brand-green-950/5 to-transparent" />
 
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
+        <div className="absolute bottom-4 right-5 flex sm:left-1/2 sm:right-auto sm:-translate-x-1/2 gap-1.5">
           {IMPACT_PHOTOS.map((photo, i) => (
             <button
               key={photo.src}
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`الصورة ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all ${
+              className={`relative h-1.5 rounded-full transition-all before:absolute before:-inset-x-0.5 before:-inset-y-4 ${
                 i === index ? "w-6 bg-white" : "w-1.5 bg-white/50"
               }`}
             />
@@ -57,7 +57,7 @@ export default function HeroCarousel() {
         </div>
       </div>
 
-      <div className="shadow-brand absolute -bottom-8 -left-4 h-40 w-52 overflow-hidden rounded-2xl border-4 border-brand-cream-100 sm:-left-8">
+      <div className="shadow-brand absolute -bottom-6 left-3 h-28 w-36 sm:h-40 sm:w-52 overflow-hidden rounded-2xl border-4 border-brand-cream-100 sm:-left-8">
         {IMPACT_PHOTOS.map((photo, i) => (
           <Image
             key={photo.src}

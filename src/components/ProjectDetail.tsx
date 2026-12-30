@@ -33,7 +33,7 @@ export default function ProjectDetail({ project }: { project: OtherProject }) {
       kind: "project" as const,
       refId: project.id,
       name: project.name,
-      photo: project.photo ?? "/logo-mark.png",
+      photo: project.photo ?? "/logo-mark-green.png",
       prices: { sar: project.priceSar },
       quantity,
       dedicationName: name || undefined,
@@ -156,7 +156,7 @@ export default function ProjectDetail({ project }: { project: OtherProject }) {
               <>
                 <div className="pattern-motif absolute inset-0 opacity-30" />
                 <div className="opacity-25 brightness-0 invert">
-                  <Image src="/logo-mark.png" alt="" width={140} height={140} />
+                  <Image src="/logo-mark-green.png" alt="" width={140} height={140} />
                 </div>
               </>
             )}

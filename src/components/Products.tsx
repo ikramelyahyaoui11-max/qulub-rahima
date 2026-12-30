@@ -7,6 +7,7 @@ import { Check, Minus, Plus, Search, ShoppingBasket, Users, X } from "lucide-rea
 import { getProductPrice, getProductPrices, type CurrencyKey, type Product } from "@/lib/data";
 import { useCart } from "@/lib/cart";
 import { useCurrency } from "@/lib/currency";
+import SectionHeading from "./SectionHeading";
 
 function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -39,12 +40,12 @@ function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/product/${product.id}`}
-      className="card-elevate group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white text-right shadow-[0_2px_10px_-4px_rgba(42,13,3,0.12)]"
+      className="card-elevate group flex w-[calc(50%-0.375rem)] flex-col sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] overflow-hidden rounded-2xl border border-black/10 bg-white text-right shadow-[0_2px_10px_-4px_rgba(11,42,24,0.12)]"
     >
       <div className="h-1 w-full bg-gradient-to-l from-brand-gold-400 via-brand-gold-500 to-brand-gold-600" />
       <div
         className={`relative overflow-hidden ${
-          product.hasPosterPhoto ? "aspect-square bg-brand-cream-100 p-2 sm:p-4" : "h-32 bg-brand-cream-100 sm:h-56"
+          product.hasPosterPhoto ? "aspect-[4/5] bg-white" : "h-32 bg-brand-cream-100 sm:h-56"
         }`}
       >
         <Image
@@ -90,33 +91,30 @@ function ProductCard({ product }: { product: Product }) {
           <span>{product.beneficiaries}</span>
         </div>
 
-        <div className="mt-2 flex items-center justify-end">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
           <p className="text-base font-extrabold text-brand-gold-600 sm:text-lg">
             {price.toLocaleString("en-US")}
             <span className="mr-1 text-[10px] font-medium text-brand-green-900/60 sm:text-xs">
               {currency.symbol}
             </span>
           </p>
-        </div>
-
-        <div className="mt-3 flex items-center justify-center sm:mt-4">
-          <div className="flex items-center gap-2 rounded-full border border-black/10 px-2 py-1 sm:gap-3 sm:px-3 sm:py-1.5">
+          <div className="flex items-center gap-1 rounded-full border border-black/10 px-1">
             <button
               type="button"
               onClick={stopAndRun(() => setQty((q) => q + 1))}
-              className="flex h-5 w-5 items-center justify-center rounded-full text-brand-green-800 hover:bg-brand-cream-200 sm:h-6 sm:w-6"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-brand-green-800 hover:bg-brand-cream-200"
               aria-label="زيادة الكمية"
             >
-              <Plus className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+              <Plus className="h-4 w-4" />
             </button>
             <span className="w-4 text-center text-xs font-semibold sm:w-5 sm:text-sm">{qty}</span>
             <button
               type="button"
               onClick={stopAndRun(() => setQty((q) => Math.max(1, q - 1)))}
-              className="flex h-5 w-5 items-center justify-center rounded-full text-brand-green-800 hover:bg-brand-cream-200 sm:h-6 sm:w-6"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-brand-green-800 hover:bg-brand-cream-200"
               aria-label="إنقاص الكمية"
             >
-              <Minus className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+              <Minus className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -124,7 +122,7 @@ function ProductCard({ product }: { product: Product }) {
         <button
           type="button"
           onClick={stopAndRun(handleAddToCart)}
-          className={`btn-primary mt-2 w-full py-2 text-xs sm:mt-3 sm:py-2.5 sm:text-sm ${added ? "!bg-brand-green-700" : ""}`}
+          className={`btn-primary mt-3 w-full py-2.5 text-sm ${added ? "!bg-brand-green-700" : ""}`}
         >
           {added ? (
             <>
@@ -182,16 +180,14 @@ export default function Products({ products }: { products: Product[] }) {
   }, [products, query, intention, sort, currency.code]);
 
   return (
-    <section id="products" className="bg-white py-16 sm:py-20">
+    <section id="products" className="bg-white py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <span className="section-eyebrow">Packages</span>
-        <h2 className="mt-3 text-3xl font-extrabold text-brand-green-900 sm:text-4xl">المنتجات</h2>
-        <div className="mx-auto mt-2 h-1 w-14 rounded-full bg-brand-gold-500" />
-        <p className="mx-auto mt-4 max-w-2xl text-brand-green-900/70">
-          باقات بأسعار جاهزة وواضحة، وكل باقة نشمل التوثيق الكامل بالصور والفيديو
-        </p>
+        <SectionHeading
+          title="المنتجات"
+          subtitle="باقات بأسعار جاهزة وواضحة، وكل باقة تشمل التوثيق الكامل بالصور والفيديو"
+        />
 
-        <div className="mx-auto mt-8 flex max-w-3xl flex-col gap-3">
+        <div className="mx-auto mt-6 flex max-w-3xl flex-col gap-3">
           <div className="relative">
             <Search className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-green-900/40" />
             <input
@@ -219,7 +215,7 @@ export default function Products({ products }: { products: Product[] }) {
                 key={opt}
                 type="button"
                 onClick={() => setIntention(opt)}
-                className={`rounded-full border px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                className={`rounded-full border min-h-10 px-4 py-1.5 text-sm font-bold transition-colors ${
                   intention === opt
                     ? "border-brand-gold-500 bg-brand-gold-500 text-white"
                     : "border-black/10 bg-white text-brand-green-900/70 hover:border-brand-gold-500/40"
@@ -231,7 +227,7 @@ export default function Products({ products }: { products: Product[] }) {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOrder)}
-              className="rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-bold text-brand-green-900/70 outline-none transition-colors focus:border-brand-gold-500 sm:text-sm"
+              className="rounded-full border border-black/10 bg-white min-h-10 px-3 py-1.5 text-sm font-bold text-brand-green-900/70 outline-none transition-colors focus:border-brand-gold-500 sm:text-sm"
             >
               {(Object.keys(SORT_LABELS) as SortOrder[]).map((key) => (
                 <option key={key} value={key}>
@@ -243,7 +239,7 @@ export default function Products({ products }: { products: Product[] }) {
         </div>
 
         {visibleProducts.length > 0 ? (
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-6">
             {visibleProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

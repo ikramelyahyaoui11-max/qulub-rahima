@@ -7,7 +7,7 @@ import ProofOfImpact from "@/components/ProofOfImpact";
 import Services from "@/components/Services";
 import Stats from "@/components/Stats";
 import WhyUs from "@/components/WhyUs";
-import Testimonials from "@/components/Testimonials";
+import CustomerVoices from "@/components/CustomerVoices";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
@@ -26,11 +26,11 @@ export default async function Home() {
         <Hero />
         <Products products={products} />
         <Journey />
+        <CustomerVoices />
         <ProofOfImpact />
         <Services />
         <Stats />
         <WhyUs />
-        <Testimonials />
         <FAQ />
       </main>
       <Footer />

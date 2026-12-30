@@ -33,7 +33,7 @@ function ProjectCard({ project }: { project: OtherProject }) {
       kind: "project",
       refId: project.id,
       name: project.name,
-      photo: project.photo ?? "/logo-mark.png",
+      photo: project.photo ?? "/logo-mark-green.png",
       prices: { sar: project.priceSar },
       quantity: qty,
     });
@@ -57,7 +57,7 @@ function ProjectCard({ project }: { project: OtherProject }) {
           <>
             <div className="pattern-motif absolute inset-0 opacity-30" />
             <div className="opacity-25 brightness-0 invert">
-              <Image src="/logo-mark.png" alt="" width={56} height={56} />
+              <Image src="/logo-mark-green.png" alt="" width={56} height={56} />
             </div>
           </>
         )}

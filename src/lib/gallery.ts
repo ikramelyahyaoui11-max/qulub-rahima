@@ -31,21 +31,15 @@ export type ProofMediaItem =
   | { type: "photo"; src: string; alt: string; caption: string }
   | { type: "video"; src: string; poster: string; alt: string; caption: string };
 
+/** Shown in this order: photo, video, photo, video... */
 export const PROOF_MEDIA: ProofMediaItem[] = [
-  {
-    type: "video",
-    src: "/gallery/impact-video-1.mp4",
-    poster: "/gallery/impact-video-1-poster.jpg",
-    alt: "فيديو توثيقي لعملية التوزيع على المستفيدين",
-    caption: "توثيق فيديو 1",
-  },
   { type: "photo", ...IMPACT_PHOTOS[0] },
   {
     type: "video",
-    src: "/gallery/impact-video-2.mp4",
-    poster: "/gallery/impact-video-2-poster.jpg",
-    alt: "فيديو توثيقي لعملية التوزيع على المستفيدين",
-    caption: "توثيق فيديو 2",
+    src: "/gallery/distribution-2026-12-29.mp4",
+    poster: "/gallery/distribution-2026-12-29-poster.jpg",
+    alt: "فيديو توثيقي لتوزيع وجبات الإطعام على المستفيدين",
+    caption: "فيديو توزيع الإطعام 29 ديسمبر 2026",
   },
   {
     type: "photo",
@@ -55,18 +49,18 @@ export const PROOF_MEDIA: ProofMediaItem[] = [
   },
   {
     type: "video",
-    src: "/gallery/impact-video-3.mp4",
-    poster: "/gallery/impact-video-3-poster.jpg",
-    alt: "فيديو توثيقي لعملية التوزيع على المستفيدين",
-    caption: "توثيق فيديو 3",
+    src: "/gallery/distribution-2026-12-28.mp4",
+    poster: "/gallery/distribution-2026-12-28-poster.jpg",
+    alt: "فيديو توثيقي لتوزيع وجبات الإطعام على المستفيدين",
+    caption: "فيديو توزيع الإطعام 28 ديسمبر 2026",
   },
   { type: "photo", ...IMPACT_PHOTOS[1] },
   {
     type: "video",
-    src: "/gallery/impact-video-4.mp4",
-    poster: "/gallery/impact-video-4-poster.jpg",
-    alt: "فيديو توثيقي لعملية التوزيع على المستفيدين",
-    caption: "توثيق فيديو 4",
+    src: "/gallery/distribution-2026-12-27.mp4",
+    poster: "/gallery/distribution-2026-12-27-poster.jpg",
+    alt: "فيديو توثيقي لتوزيع وجبات الإطعام على المستفيدين",
+    caption: "فيديو توزيع الإطعام 27 ديسمبر 2026",
   },
   {
     type: "photo",
@@ -74,5 +68,19 @@ export const PROOF_MEDIA: ProofMediaItem[] = [
     alt: "وجبات موزعة تحت المظلات على المستفيدين",
     caption: "التوزيع تحت المظلات",
   },
+  {
+    type: "video",
+    src: "/gallery/distribution-2026-12-25.mp4",
+    poster: "/gallery/distribution-2026-12-25-poster.jpg",
+    alt: "فيديو توثيقي لتوزيع وجبات الإطعام على المستفيدين",
+    caption: "فيديو توزيع الإطعام 25 ديسمبر 2026",
+  },
   { type: "photo", ...IMPACT_PHOTOS[3] },
+  {
+    type: "video",
+    src: "/gallery/distribution-children.mp4",
+    poster: "/gallery/distribution-children-poster.jpg",
+    alt: "أطفال يتناولون وجبات الإطعام الموزعة عليهم",
+    caption: "فيديو إطعام الأطفال",
+  },
 ];

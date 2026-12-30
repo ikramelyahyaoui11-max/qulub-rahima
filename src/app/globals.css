@@ -2,18 +2,17 @@
 
 :root {
   --background: #faf7f2;
-  --foreground: #2a140a;
+  --foreground: #16241c;
 
-  /* Palette taken from the logo. The "green" token names are historical:
-     they now hold the logo's deep brown shades. */
-  --brand-green-950: #2a0d03;
-  --brand-green-900: #451604;
-  --brand-green-800: #561c06;
-  --brand-green-700: #6e2a10;
-  --brand-green-600: #8a3f1c;
-  --brand-gold-600: #a86b22;
-  --brand-gold-500: #b97a2c;
-  --brand-gold-400: #d2a464;
+  /* Palette taken from the logo: deep green and gold. */
+  --brand-green-950: #0b2a18;
+  --brand-green-900: #123d24;
+  --brand-green-800: #17492b;
+  --brand-green-700: #1f6b3e;
+  --brand-green-600: #2c8550;
+  --brand-gold-600: #a97b2e;
+  --brand-gold-500: #c2953f;
+  --brand-gold-400: #dcb056;
   --brand-cream-100: #faf7f2;
   --brand-cream-200: #f0e5d6;
 }
@@ -33,6 +32,11 @@
   --color-brand-gold-400: var(--brand-gold-400);
   --color-brand-cream-100: var(--brand-cream-100);
   --color-brand-cream-200: var(--brand-cream-200);
+}
+
+html {
+  /* Keep section titles clear of the sticky header when following a menu link. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -61,13 +65,13 @@ body {
   background: var(--brand-gold-600);
   color: white;
   font-weight: 700;
-  box-shadow: 0 1px 2px rgba(42, 13, 3, 0.08), 0 12px 22px -12px rgba(42, 13, 3, 0.45);
+  box-shadow: 0 1px 2px rgba(11, 42, 24, 0.08), 0 12px 22px -12px rgba(11, 42, 24, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 .btn-primary:hover {
   transform: translateY(-2px);
   filter: brightness(0.94);
-  box-shadow: 0 1px 2px rgba(42, 13, 3, 0.08), 0 16px 28px -12px rgba(42, 13, 3, 0.5);
+  box-shadow: 0 1px 2px rgba(11, 42, 24, 0.08), 0 16px 28px -12px rgba(11, 42, 24, 0.5);
 }
 .btn-primary:active {
   transform: translateY(0);
@@ -81,14 +85,14 @@ body {
   gap: 0.5rem;
   border-radius: 9999px;
   border: 1.5px solid var(--brand-green-700);
-  color: var(--brand-green-800);
+  color: white;
   font-weight: 600;
-  background: transparent;
+  background: var(--brand-green-700);
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .btn-outline:hover {
-  background: var(--brand-green-700);
-  color: white;
+  background: white;
+  color: var(--brand-green-800);
   transform: translateY(-2px);
 }
 
@@ -98,13 +102,13 @@ body {
 }
 .card-elevate:hover {
   transform: translateY(-3px);
-  border-color: rgba(42, 13, 3, 0.12);
-  box-shadow: 0 18px 34px -18px rgba(42, 13, 3, 0.32);
+  border-color: rgba(11, 42, 24, 0.12);
+  box-shadow: 0 18px 34px -18px rgba(11, 42, 24, 0.32);
 }
 
 /* Soft brand shadow */
 .shadow-brand {
-  box-shadow: 0 20px 45px -20px rgba(42, 13, 3, 0.45);
+  box-shadow: 0 20px 45px -20px rgba(11, 42, 24, 0.45);
 }
 
 /* Subtle geometric motif (nods to Arabic/African textile patterns) */
@@ -115,7 +119,7 @@ body {
 }
 .pattern-motif-dark {
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(185, 122, 44, 0.3) 1px, transparent 0);
+    radial-gradient(circle at 1px 1px, rgba(194, 149, 63, 0.3) 1px, transparent 0);
   background-size: 22px 22px;
 }
 
@@ -138,4 +142,27 @@ body {
 .animate-marquee:hover,
 .animate-marquee:focus-within {
   animation-play-state: paused;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-gold-500);
+  outline-offset: 2px;
+}
+
+/* iOS zooms the page in when a focused field has text smaller than 16px. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

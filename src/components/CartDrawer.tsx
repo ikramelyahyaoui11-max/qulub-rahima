@@ -21,20 +21,18 @@ function CartLineItem({
 
   return (
     <div className="flex items-center justify-between gap-3 py-4">
-      <button
-        type="button"
-        onClick={onRemove}
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-red-500 hover:bg-red-50"
-        aria-label="إزالة"
-      >
-        <Trash2 className="h-4 w-4" />
-      </button>
+      <div className="flex-1">
+        <p className="text-sm font-extrabold text-brand-green-900">{item.name}</p>
+        <p className="mt-0.5 text-xs text-brand-green-900/60">
+          {price.amount} {price.symbol}
+        </p>
+      </div>
 
-      <div className="flex items-center gap-2 rounded-full border border-black/10 px-2 py-1">
+      <div className="flex items-center gap-1 rounded-full border border-black/10 px-1">
         <button
           type="button"
           onClick={onIncrease}
-          className="flex h-6 w-6 items-center justify-center rounded-full text-brand-green-800 hover:bg-brand-cream-200"
+          className="flex h-9 w-9 items-center justify-center rounded-full text-brand-green-800 hover:bg-brand-cream-200"
           aria-label="زيادة الكمية"
         >
           <Plus className="h-3.5 w-3.5" />
@@ -43,19 +41,21 @@ function CartLineItem({
         <button
           type="button"
           onClick={onDecrease}
-          className="flex h-6 w-6 items-center justify-center rounded-full text-brand-green-800 hover:bg-brand-cream-200"
+          className="flex h-9 w-9 items-center justify-center rounded-full text-brand-green-800 hover:bg-brand-cream-200"
           aria-label="إنقاص الكمية"
         >
           <Minus className="h-3.5 w-3.5" />
         </button>
       </div>
 
-      <div className="flex-1">
-        <p className="text-sm font-extrabold text-brand-green-900">{item.name}</p>
-        <p className="mt-0.5 text-xs text-brand-green-900/60">
-          {price.amount} {price.symbol}
-        </p>
-      </div>
+      <button
+        type="button"
+        onClick={onRemove}
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-red-500 hover:bg-red-50"
+        aria-label="إزالة"
+      >
+        <Trash2 className="h-4 w-4" />
+      </button>
     </div>
   );
 }
@@ -97,15 +97,15 @@ export default function CartDrawer() {
         }`}
       >
         <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
+          <h2 className="text-lg font-extrabold text-brand-green-900">سلة الطلبات</h2>
           <button
             type="button"
             onClick={closeCart}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-brand-green-900 hover:bg-brand-cream-200"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-brand-green-900 hover:bg-brand-cream-200"
             aria-label="إغلاق السلة"
           >
             <X className="h-5 w-5" />
           </button>
-          <h2 className="text-lg font-extrabold text-brand-green-900">سلة الطلبات</h2>
         </div>
 
         {items.length === 0 ? (
@@ -136,13 +136,13 @@ export default function CartDrawer() {
 
             <div className="border-t border-black/5 px-5 py-4">
               <div className="mb-3 flex items-center justify-between text-base font-extrabold text-brand-green-900">
+                <span>الإجمالي</span>
                 <span>
                   {total.amount}
                   <span className="mr-1 text-xs font-medium text-brand-green-900/60">
                     {total.symbol}
                   </span>
                 </span>
-                <span>الإجمالي</span>
               </div>
               <Link href="/booking" onClick={closeCart} className="btn-primary w-full py-3 text-sm">
                 إتمام الحجز
@@ -150,7 +150,7 @@ export default function CartDrawer() {
               <button
                 type="button"
                 onClick={clearCart}
-                className="mt-2 w-full text-center text-xs font-semibold text-brand-green-900/60 hover:text-red-600"
+                className="mt-2 min-h-11 w-full text-center text-sm font-semibold text-brand-green-900/60 hover:text-red-600"
               >
                 إفراغ السلة
               </button>

@@ -3,18 +3,15 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { FAQS } from "@/lib/data";
+import SectionHeading from "./SectionHeading";
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="bg-white py-16 sm:py-20">
+    <section id="faq" className="bg-white py-12 lg:py-16">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-extrabold text-brand-green-900 sm:text-4xl">
-          الأسئلة الشائعة
-        </h2>
-        <div className="mx-auto mt-2 h-1 w-14 rounded-full bg-brand-gold-500" />
-        <p className="mt-4 text-brand-green-900/70">إذا لم نجد ما نريد، لا تترددوا بالتواصل معنا</p>
+        <SectionHeading title="الأسئلة الشائعة" subtitle="إذا لم تجدوا ما تريدون، لا تترددوا بالتواصل معنا" />
 
         <div className="mt-8 flex flex-col gap-3 text-right">
           {FAQS.map((faq, i) => {
@@ -31,6 +28,7 @@ export default function FAQ() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : i)}
+                  aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-right"
                 >
                   <span className="text-sm font-bold text-brand-green-900 sm:text-base">
