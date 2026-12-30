@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} antialiased`}>
-      <body className="min-h-screen overflow-x-hidden bg-background text-foreground font-sans">
+    <html suppressHydrationWarning lang="ar" dir="rtl" className={`${cairo.variable} antialiased`}>
+      <body suppressHydrationWarning className="min-h-screen overflow-x-hidden bg-background text-foreground font-sans">
         <CurrencyProvider>
           <CartProvider>
             {children}
